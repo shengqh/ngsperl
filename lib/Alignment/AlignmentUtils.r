@@ -133,7 +133,7 @@ draw_chromosome_count<-function(listFile, outFilePrefix, rg_name_regex=NA, remov
           mytheme
     }
 
-    fontsize_inch = GeomLabel$default_aes$size * 0.0393701
+    fontsize_inch = ggplot_build(g)$data[[1]]$size[1] * 0.0393701
     height=max(3, fontsize_inch * length(unique(final$Sample)) + 1)
     ggsave(filename, g, width=10, height=height, units="in", dpi=300, bg="white", limitsize = FALSE)
   }
