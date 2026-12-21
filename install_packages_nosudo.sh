@@ -1,6 +1,10 @@
 #!/bin/bash
 
 host=$(echo $HOSTNAME | cut -d'.' -f1)
+if [[ $host != cqs* ]]; then
+  export host='node'
+fi
+
 lib_path="/nobackup/h_cqs/perl5/perl5_lib_${host}"
 #echo $lib_path
 
