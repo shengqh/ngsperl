@@ -18,14 +18,22 @@ copy_or_download<-function(source, target=NULL){
   }
 }
 
-load_install<-function(library_name, library_sources=library_name){
+load_install_BiocManager<-function(library_name, library_sources=library_name){
   if(!require(library_name, character.only = T)){
     BiocManager::install(library_sources, ask=FALSE)
   }
   library(library_name, character.only = T)
 }
 
-load_install("knitr")
+load_install_BiocManager("pak")
+
+load_install<-function(library_name, library_sources=library_name){
+  if(!require(library_name, character.only = T)){
+    pak::pak(library_sources, ask=FALSE)
+  }
+  library(library_name, character.only = T)
+}
+
 load_install("reshape2")
 load_install("ggplot2")
 load_install("data.table")
