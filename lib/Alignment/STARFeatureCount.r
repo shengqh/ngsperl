@@ -78,7 +78,7 @@ if (parSampleFile1 != '') {
           legend.title = element_text(size=11, face="bold"),
           axis.title.x = element_blank())
 
-  width=max(7, fontsize_inch * nrow(treads) + 1)
+  width=max(7, fontsize_inch * nrow(treads) + 2)
   ggsave(file=paste0(outputPrefix, ".csv.png"), height=4, width=width, dpi=300, bg="white", limitsize = FALSE)
 }
 
@@ -129,7 +129,7 @@ if (parSampleFile2 != ''){
           legend.title = element_text(size=11, face="bold"),
           axis.title.x = element_blank())
 
-  width=max(7, fontsize_inch * ncol(final) + 1)
+  width=max(7, fontsize_inch * ncol(final) + 3)
   ggsave(file=paste0(outputPrefix, ".csv.png"), height=4, width=width, dpi=300, bg="white", limitsize = FALSE)
 }
 
