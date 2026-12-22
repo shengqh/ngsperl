@@ -486,7 +486,7 @@ samtools flagstat __NAME__.dedup.bam > __NAME__.dedup.bam.flagstat
 
       push @$tasks, "featurecount";
 
-      add_alignment_summary( $config, $def, $tasks, $target_dir, "featurecount_summary", "../Alignment/AlignmentUtils.r;../Alignment/STARFeatureCount.r", ".FeatureCountSummary.csv;.FeatureCountSummary.csv.png;.chromosome.csv;.chromosome.png,.gene.count.csv,.gene.count.png", undef, [ "featurecount", ".count.summary" ], undef, undef, [ "featurecount", '^(?!.*\.chromosome\.count).*\.count$' ] );
+      add_alignment_summary( $config, $def, $tasks, $target_dir, "featurecount_summary", "../Alignment/AlignmentUtils.r;../Alignment/STARFeatureCount.r", ".FeatureCountSummary.csv;.FeatureCountSummary.csv.png;.chromosome.csv;.chromosome.png,.gene.count.csv,.gene.count.png,.gene.chromosome.png", undef, [ "featurecount", ".count.summary" ], undef, undef, [ "featurecount", '^(?!.*\.chromosome\.count).*\.count$' ] );
 
       $count_table_ref   = [ "featurecount", ".count\$" ];
       $multiqc_depedents = "featurecount";
@@ -1672,7 +1672,8 @@ fi
 
       push( @report_files, "featurecount_summary",   ".gene.count.png\$" );
       push( @report_files, "featurecount_summary",   ".gene.count.csv\$" );
-      push( @report_names, "featureCounts_gene_png", "featureCounts_gene_table" );
+      push( @report_files, "featurecount_summary",   "gene.chromosome.png\$" );
+      push( @report_names, "featureCounts_gene_png", "featureCounts_gene_table", "featureCounts_gene_chromosome_png" );
 
     } ## end if ( defined $config->...)
 
